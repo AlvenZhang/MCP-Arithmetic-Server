@@ -1,0 +1,23 @@
+# MCP Arithmetic Server Configuration
+mcp:
+  server:
+    enabled: true
+    name: "arithmetic-server"
+    version: "1.0.0"
+  tools:
+    arithmetic:
+      enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    com.github.instantmessaging.mcpaddition: INFO
+    root: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Spring Boot Configuration
+spring:
+  main:
+    banner-mode: "off"
+    web-application-type: none
