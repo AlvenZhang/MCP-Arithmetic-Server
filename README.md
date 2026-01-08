@@ -18,45 +18,26 @@
 mvn clean package
 ```
 
-### 2. 在Claude Code中配置
+### 2. 启动服务器
 
-#### 方法A: 通过设置界面
-1. 打开Claude Code设置
-2. 找到"MCP Servers"部分
-3. 添加新服务器：
-   - **名称**: `arithmetic-server`
-   - **命令**: `/Users/xxxxxx/project/mcp-addition/mcp-arithmetic.sh`
-
-#### 方法B: 通过配置文件
-将以下配置添加到Claude Code的配置文件中：
-
-```json
-{
-  "mcpServers": {
-    "arithmetic-server": {
-      "command": "/Users/xxxxxx/project/mcp-addition/mcp-arithmetic.sh",
-      "args": [],
-      "env": {}
-    }
-  }
-}
+```bash
+./mcp-arithmetic.sh
 ```
-
-### 3. 重启Claude Code
-
-配置完成后，重启Claude Code以加载新的MCP服务器。
 
 ## 使用示例
 
-配置完成后，你可以在Claude Code中直接使用这些工具：
+可以通过JSON-RPC协议调用算术工具：
 
-```
-请帮我计算 15 + 25
-请计算 100 除以 4
-请计算 7 乘以 8
-```
+```bash
+# 加法示例
+echo '{"jsonrpc":"2.0","id":"1","method":"tools/call","params":{"name":"add","arguments":{"a":15,"b":25}}}' | ./mcp-arithmetic.sh
 
-Claude Code会自动调用相应的算术工具来完成计算。
+# 除法示例
+echo '{"jsonrpc":"2.0","id":"2","method":"tools/call","params":{"name":"divide","arguments":{"dividend":100,"divisor":4}}}' | ./mcp-arithmetic.sh
+
+# 乘法示例
+echo '{"jsonrpc":"2.0","id":"3","method":"tools/call","params":{"name":"multiply","arguments":{"a":7,"b":8}}}' | ./mcp-arithmetic.sh
+```
 
 ## 工具详情
 
